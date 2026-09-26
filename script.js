@@ -76,3 +76,27 @@ updateCounter();
 cards.forEach((card) => {
   card.querySelector('.card__fav').addEventListener('click', handleFavClick);
 });
+
+// ---------- Тема ----------
+
+const themeButton = document.querySelector('#theme-toggle');
+
+// Если тему ещё не выбирали, берём системную
+function getCurrentTheme() {
+  if (document.documentElement.dataset.theme) return document.documentElement.dataset.theme;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+// Кнопка называет действие: в тёмной теме предлагает светлую
+function getThemeLabel(theme) {
+  return theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+}
+
+function toggleTheme() {
+  const nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = nextTheme;
+  themeButton.textContent = getThemeLabel(nextTheme);
+}
+
+themeButton.textContent = getThemeLabel(getCurrentTheme());
+themeButton.addEventListener('click', toggleTheme);

@@ -261,3 +261,12 @@ button { font: inherit; color: inherit; }
   transform: translate(-50%, -50%) rotate(-8deg); pointer-events: none; white-space: nowrap;
 }
 
+
+/* ---------- Навигация и кнопка темы (вебинар 3) ---------- */
+.nav { display: flex; align-items: center; gap: var(--space-4); }
+.theme-button {
+  border: 1.5px solid var(--color-line); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-ink);
+  padding: var(--space-2) var(--space-4); font-size: var(--text-s); font-weight: 500; cursor: pointer;
+}
+.theme-button:hover { border-color: var(--color-muted); }
