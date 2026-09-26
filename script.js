@@ -51,7 +51,28 @@ function countFavorites() {
   return document.querySelectorAll('.card--favorite').length;
 }
 
+function updateCounter() {
+  document.querySelector('#fav-counter').textContent = countFavorites();
+}
+
+// ---------- События ----------
+
+// Обработчик — обычная функция. Браузер сам вызовет её при клике и передаст объект события.
+// event.currentTarget — элемент, на котором висит обработчик (кнопка),
+// event.target — то, по чему кликнули на самом деле (может быть иконка внутри кнопки).
+function handleFavClick(event) {
+  const card = event.currentTarget.closest('.card');
+  card.classList.toggle('card--favorite');
+  syncFavButton(card);
+  updateCounter();
+}
+
 cards.forEach(markSoldOut);
 cards.forEach(renderSeats);
 cards.forEach(syncFavButton);
-document.querySelector('#fav-counter').textContent = countFavorites();
+updateCounter();
+
+// Передаём саму функцию, а не её результат: handleFavClick, а не handleFavClick()
+cards.forEach((card) => {
+  card.querySelector('.card__fav').addEventListener('click', handleFavClick);
+});
