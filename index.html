@@ -26,13 +26,28 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="intro">
+  <main>
+    <section class="container intro">
       <h1 class="intro__title">Митапы в октябре</h1>
       <p class="intro__lead">Запись бесплатная, места ограничены.</p>
-    </section>
+      </section>
 
-    <section class="catalog" id="catalog" aria-label="События">
+    <!-- Панель фильтров прилипает к верху при прокрутке. Контейнер — внутри, чтобы фон тянулся на всю ширину. -->
+    <div class="toolbar">
+      <div class="container toolbar__filters" role="group" aria-label="Категория">
+        <button class="chip" type="button" data-category="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-category="frontend" aria-pressed="false">Фронтенд</button>
+        <button class="chip" type="button" data-category="backend" aria-pressed="false">Бэкенд</button>
+        <button class="chip" type="button" data-category="devops" aria-pressed="false">DevOps</button>
+        <button class="chip" type="button" data-category="design" aria-pressed="false">Дизайн</button>
+        <button class="chip" type="button" data-category="ai" aria-pressed="false">AI</button>
+        <button class="chip" type="button" data-category="career" aria-pressed="false">Карьера</button>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <section class="catalog" id="catalog" aria-label="События">
       <!-- Состояние карточки — модификатор класса (card--favorite).
            Данные карточки — data-атрибуты: их читает JS. -->
       <article class="card card--favorite" data-event-id="e1" data-category="frontend" data-format="offline" data-seats-left="3">
@@ -110,7 +125,8 @@
           </div>
         </div>
       </article>
-    </section>
+      </section>
+    </div>
   </main>
 
   <!-- type="module": import/export работают, скрипт выполняется после разбора HTML -->

@@ -1,0 +1,12 @@
+/* Блок chip: кнопка-фильтр. Выбранная — aria-pressed="true": состояние в атрибуте,
+ * его читает и CSS, и скринридер. */
+
+.chip {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--color-line); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-ink);
+  padding: 6px var(--space-3); font-size: var(--text-s); font-weight: 500; cursor: pointer;
+}
+.chip:hover { border-color: var(--color-muted); }
+.chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
