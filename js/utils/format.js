@@ -1,0 +1,17 @@
+// Чистые функции форматирования: получают данные, возвращают строку, DOM не трогают.
+// Именованный экспорт: при импорте пишем то же имя в фигурных скобках.
+
+// pluralize(3, ['место', 'места', 'мест']) → 'места'
+export function pluralize(count, forms) {
+  const lastDigit = count % 10;
+  const lastTwoDigits = count % 100;
+  if (lastDigit === 1 && lastTwoDigits !== 11) return forms[0];
+  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) return forms[1];
+  return forms[2];
+}
+
+// getSeatsLabel(0) → 'Мест нет', getSeatsLabel(21) → 'Осталось 21 место'
+export function getSeatsLabel(seatsLeft) {
+  if (seatsLeft === 0) return 'Мест нет';
+  return 'Осталось ' + seatsLeft + ' ' + pluralize(seatsLeft, ['место', 'места', 'мест']);
+}
