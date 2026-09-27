@@ -1,0 +1,4 @@
+/* Блок results: строка состояния над каталогом — «Загружаем…», «Найдено: 12», ошибка */
+
+.results { padding-bottom: var(--space-4); font-weight: 600; }
+.results--error { color: var(--color-alarm); }
