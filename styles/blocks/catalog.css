@@ -1,0 +1,5 @@
+/* Блок catalog: список событий.
+ * Пока карточки просто идут столбиком. Сетку сверстаем на вебинаре 6. */
+
+.catalog { max-width: 520px; padding-bottom: var(--space-12); }
+.catalog > .card + .card { margin-top: var(--space-6); }

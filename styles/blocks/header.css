@@ -1,0 +1,20 @@
+/* Блок header: логотип, навигация, счётчик избранного и кнопка темы */
+
+.header { padding: var(--space-4) 0; }
+.header__inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { font: 700 var(--text-l) / 1 var(--font-display); color: var(--color-ink); text-decoration: none; letter-spacing: -0.03em; }
+.logo__mark { color: var(--color-primary); }
+.nav__link { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-ink); text-decoration: none; font-weight: 500; }
+.counter {
+  display: inline-block; min-width: 22px; padding: 0 6px;
+  border-radius: var(--radius-pill); background: var(--color-fav); color: #1a1d29;
+  font-size: var(--text-xs); font-weight: 600; line-height: 22px; text-align: center;
+}
+
+.nav { display: flex; align-items: center; gap: var(--space-4); }
+.theme-button {
+  border: 1.5px solid var(--color-line); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-ink);
+  padding: var(--space-2) var(--space-4); font-size: var(--text-s); font-weight: 500; cursor: pointer;
+}
+.theme-button:hover { border-color: var(--color-muted); }
