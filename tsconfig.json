@@ -1,0 +1,18 @@
+{
+  // TypeScript проверяет код, но ничего не собирает: сборкой занимается Vite
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["vite/client"],
+    "strict": true, // включает все строгие проверки: null, any, this
+    "noEmit": true,
+    "allowJs": true, // JS-файлы подключаются к проекту…
+    "checkJs": false, // …но проверяются только те, где первая строка // @ts-check
+    "allowImportingTsExtensions": true, // import './api.ts' — с расширением, как в браузере
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  "include": ["js"]
+}

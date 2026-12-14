@@ -1,5 +1,15 @@
 /* Блок intro: заголовок страницы */
 
-.intro { padding-block: var(--space-8) var(--space-6); }
-.intro__title { font: 700 var(--text-xl) / 1.1 var(--font-display); letter-spacing: -0.03em; }
-.intro__lead { margin-top: var(--space-2); color: var(--color-muted); }
+.intro {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.intro__title {
+  font: 700 var(--text-xl) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.intro__lead {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+}

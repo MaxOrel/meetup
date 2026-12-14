@@ -2,7 +2,9 @@
 
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -11,12 +13,44 @@ body {
   font: 400 var(--text-m) / 1.5 var(--font-text);
 }
 
-img { display: block; max-width: 100%; }
-a { color: var(--color-primary); }
-h1, h2, h3, p { margin: 0; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+img {
+  display: block;
+  max-width: 100%;
+}
 
-.container { max-width: 1180px; margin: 0 auto; padding: 0 var(--space-4); }
+a {
+  color: var(--color-primary);
+}
 
-.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

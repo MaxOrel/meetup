@@ -1,0 +1,3 @@
+# Переводы строк — всегда LF, даже на Windows с core.autocrlf=true.
+# Иначе после git checkout Prettier найдёт «ошибки» в каждом файле.
+* text=auto eol=lf

@@ -10,4 +10,7 @@
 }
 
 /* Пока грузится новая категория, старые карточки приглушены */
-.catalog[aria-busy="true"] { opacity: 0.55; transition: opacity 0.2s ease 0.15s; }
+.catalog[aria-busy='true'] {
+  opacity: 0.55;
+  transition: opacity 0.2s ease 0.15s;
+}

@@ -2,7 +2,9 @@
  * sticky работает, пока родитель (body) не закончился. top: 0 — где остановиться. */
 
 .toolbar {
-  position: sticky; top: 0; z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   margin-bottom: var(--space-6);
   background: color-mix(in srgb, var(--color-paper) 88%, transparent);
   backdrop-filter: blur(12px);
@@ -11,7 +13,10 @@
 
 /* Фильтры в одну строку: не помещаются — прокручиваются вбок, а не переносятся */
 .toolbar__filters {
-  display: flex; align-items: center; gap: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding-block: var(--space-3);
-  overflow-x: auto; scrollbar-width: none;
+  overflow-x: auto;
+  scrollbar-width: none;
 }

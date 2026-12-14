@@ -35,7 +35,8 @@ export function createCard(event) {
   card.querySelector('.card__category').textContent = CATEGORY_LABELS[event.category];
   card.querySelector('.card__link').textContent = event.title;
   card.querySelector('.card__link').href = `#${event.id}`;
-  card.querySelector('.card__place').textContent = event.format === 'offline' ? `${event.city}, офлайн` : 'Онлайн';
+  card.querySelector('.card__place').textContent =
+    event.format === 'offline' ? `${event.city}, офлайн` : 'Онлайн';
   card.querySelector('.card__speaker').textContent = event.speaker;
 
   renderSeats(card);

@@ -1,89 +1,109 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MeetUp Board — афиша IT-митапов</title>
-  <!-- Файлы из public/ сборщик не трогает: копирует как есть, путь от корня сайта -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/index.css">
-</head>
-<body>
-  <header class="header">
-    <div class="container header__inner">
-      <a class="logo" href="index.html">MeetUp<span class="logo__mark">/</span>Board</a>
-      <nav class="nav" aria-label="Основная навигация">
-        <a class="nav__link" href="#favorites">
-          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#star"/></svg>
-          Избранное
-          <span class="counter" id="fav-counter">0</span>
-        </a>
-        <button class="theme-button" type="button" id="theme-toggle">Тёмная тема</button>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeetUp Board — афиша IT-митапов</title>
+    <!-- Файлы из public/ сборщик не трогает: копирует как есть, путь от корня сайта -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
 
-  <main>
-    <section class="container intro">
-      <h1 class="intro__title">Митапы в октябре</h1>
-      <p class="intro__lead">Запись бесплатная, места ограничены.</p>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">MeetUp<span class="logo__mark">/</span>Board</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="nav__link" href="#favorites">
+            <svg class="icon" aria-hidden="true">
+              <use href="img/icons.svg#star" />
+            </svg>
+            Избранное
+            <span class="counter" id="fav-counter">0</span>
+          </a>
+          <button class="theme-button" type="button" id="theme-toggle">Тёмная тема</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="container intro">
+        <h1 class="intro__title">Митапы в октябре</h1>
+        <p class="intro__lead">Запись бесплатная, места ограничены.</p>
       </section>
 
-    <!-- Панель фильтров прилипает к верху при прокрутке. Контейнер — внутри, чтобы фон тянулся на всю ширину. -->
-    <div class="toolbar">
-      <div class="container toolbar__filters" role="group" aria-label="Категория">
-        <button class="chip" type="button" data-category="all" aria-pressed="true">Все</button>
-        <button class="chip" type="button" data-category="frontend" aria-pressed="false">Фронтенд</button>
-        <button class="chip" type="button" data-category="backend" aria-pressed="false">Бэкенд</button>
-        <button class="chip" type="button" data-category="devops" aria-pressed="false">DevOps</button>
-        <button class="chip" type="button" data-category="design" aria-pressed="false">Дизайн</button>
-        <button class="chip" type="button" data-category="ai" aria-pressed="false">AI</button>
-        <button class="chip" type="button" data-category="career" aria-pressed="false">Карьера</button>
+      <!-- Панель фильтров прилипает к верху при прокрутке. Контейнер — внутри, чтобы фон тянулся на всю ширину. -->
+      <div class="toolbar">
+        <div class="container toolbar__filters" role="group" aria-label="Категория">
+          <button class="chip" type="button" data-category="all" aria-pressed="true">Все</button>
+          <button class="chip" type="button" data-category="frontend" aria-pressed="false">
+            Фронтенд
+          </button>
+          <button class="chip" type="button" data-category="backend" aria-pressed="false">
+            Бэкенд
+          </button>
+          <button class="chip" type="button" data-category="devops" aria-pressed="false">
+            DevOps
+          </button>
+          <button class="chip" type="button" data-category="design" aria-pressed="false">
+            Дизайн
+          </button>
+          <button class="chip" type="button" data-category="ai" aria-pressed="false">AI</button>
+          <button class="chip" type="button" data-category="career" aria-pressed="false">
+            Карьера
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div class="container">
-      <!-- role="status": скринридер прочитает, когда текст поменяется -->
-      <p class="results" id="catalog-status" role="status"></p>
+      <div class="container">
+        <!-- role="status": скринридер прочитает, когда текст поменяется -->
+        <p class="results" id="catalog-status" role="status"></p>
 
-      <!-- Карточки создаёт JS из шаблона ниже. Пока данных нет, каталог пустой. -->
-      <section class="catalog" id="catalog" aria-label="События"></section>
+        <!-- Карточки создаёт JS из шаблона ниже. Пока данных нет, каталог пустой. -->
+        <section class="catalog" id="catalog" aria-label="События"></section>
 
-      <!-- <template> браузер не показывает: это заготовка, которую JS копирует для каждого события.
+        <!-- <template> браузер не показывает: это заготовка, которую JS копирует для каждого события.
            Состояние (card--favorite, card--sold-out) и данные (data-*) JS проставит сам. -->
-      <template id="card-template">
-        <article class="card">
-          <div class="card__stub">
-            <time class="card__date">
-              <span class="card__day"></span>
-              <span class="card__month"></span>
-            </time>
-            <span class="card__time"></span>
-            <span class="card__weekday"></span>
-          </div>
-          <div class="card__body">
-            <div class="card__media">
-              <img class="card__cover" alt="">
-              <button class="card__fav" type="button">
-                <svg class="icon" aria-hidden="true"><use href="img/icons.svg#star"/></svg>
-              </button>
+        <template id="card-template">
+          <article class="card">
+            <div class="card__stub">
+              <time class="card__date">
+                <span class="card__day"></span>
+                <span class="card__month"></span>
+              </time>
+              <span class="card__time"></span>
+              <span class="card__weekday"></span>
             </div>
-            <p class="card__category"></p>
-            <h3 class="card__title"><a class="card__link"></a></h3>
-            <p class="card__meta"><span class="card__place"></span><span class="card__speaker"></span></p>
-            <div class="card__footer">
-              <p class="card__seats"></p>
+            <div class="card__body">
+              <div class="card__media">
+                <img class="card__cover" alt="" />
+                <button class="card__fav" type="button">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="img/icons.svg#star" />
+                  </svg>
+                </button>
+              </div>
+              <p class="card__category"></p>
+              <h3 class="card__title"><a class="card__link"></a></h3>
+              <p class="card__meta">
+                <span class="card__place"></span><span class="card__speaker"></span>
+              </p>
+              <div class="card__footer">
+                <p class="card__seats"></p>
+              </div>
             </div>
-          </div>
-        </article>
-      </template>
-    </div>
-  </main>
+          </article>
+        </template>
+      </div>
+    </main>
 
-  <!-- type="module": import/export работают, скрипт выполняется после разбора HTML -->
-  <script type="module" src="js/main.js"></script>
-</body>
+    <!-- type="module": import/export работают, скрипт выполняется после разбора HTML -->
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>
